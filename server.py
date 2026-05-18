@@ -27,6 +27,8 @@ class Session:
     created_at: str
     moderator_id: str
     votes_revealed: bool = False
+    average: Optional[float] = None
+    agreement_percentage: Optional[float] = None
 
 
 class PlanningPokerServer:
@@ -48,6 +50,36 @@ class PlanningPokerServer:
         import random
         import string
         return ''.join(random.choices(string.ascii_lowercase + string.digits, k=8))
+
+    def calculate_statistics(self, session: Session):
+        """Calculate average and agreement percentage for the session"""
+        numeric_votes = []
+        vote_counts = {}
+        total_voters = 0
+
+        for user in session.users.values():
+            if user.vote:
+                total_voters += 1
+                vote_counts[user.vote] = vote_counts.get(user.vote, 0) + 1
+
+                # Only count numeric votes for average
+                try:
+                    numeric_votes.append(float(user.vote))
+                except ValueError:
+                    pass  # Ignore non-numeric votes like "?" and "☕"
+
+        # Calculate average (only for numeric votes)
+        if numeric_votes:
+            session.average = round(sum(numeric_votes) / len(numeric_votes), 2)
+        else:
+            session.average = None
+
+        # Calculate agreement percentage
+        if total_voters > 0 and vote_counts:
+            most_common_vote = max(vote_counts.values())
+            session.agreement_percentage = round((most_common_vote / total_voters) * 100, 1)
+        else:
+            session.agreement_percentage = None
 
     async def broadcast_to_session(self, session_id: str, message: dict, exclude: Optional[websockets.WebSocketServerProtocol] = None):
         """Broadcast a message to all clients in a session"""
@@ -183,6 +215,9 @@ class PlanningPokerServer:
 
         session.votes_revealed = True
 
+        # Calculate statistics
+        self.calculate_statistics(session)
+
         # Broadcast updated session
         await self.broadcast_to_session(session_id, {
             "type": "session_updated",
@@ -205,6 +240,8 @@ class PlanningPokerServer:
             return
 
         session.votes_revealed = False
+        session.average = None
+        session.agreement_percentage = None
         for u in session.users.values():
             u.vote = None
 

@@ -8,9 +8,10 @@ A terminal-based Planning Poker application for Agile/Scrum teams. This applicat
 - **Real-time collaboration** - Multiple users can connect and vote simultaneously
 - **Client-server architecture** - Host the server anywhere, clients connect remotely
 - **Session management** - Create sessions, invite team members via session ID
-- **Moderator controls** - Reveal votes, reset voting, set current story
+- **Moderator controls** - Reveal votes, reset voting
 - **Voting options** - 0.5, 1, 2, 3, 5, 8, ?, ☕
 - **Live status updates** - See who has voted and who hasn't
+- **Statistics** - When votes are revealed, shows average and agreement percentage
 
 ## Installation
 
@@ -120,6 +121,15 @@ Once in a session, use the number keys to cast your vote:
 - `e` - Reset votes for a new round
 
 **Note:** The display updates automatically when other users join, vote, or when the moderator reveals/resets votes.
+
+### Statistics
+
+When the moderator reveals votes, the following statistics are calculated and displayed:
+
+- **Average**: The arithmetic mean of all numeric votes (0.5, 1, 2, 3, 5, 8). Non-numeric votes (?, ☕) are excluded from the average calculation.
+- **Agreement Percentage**: The percentage of team members who voted for the most common value. For example, if 3 out of 5 people voted "3", the agreement is 60%.
+
+These statistics help teams understand the level of consensus and make informed decisions about story point estimates.
 
 ## Architecture
 

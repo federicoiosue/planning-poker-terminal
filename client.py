@@ -175,6 +175,22 @@ class PlanningPokerClient:
         )
         self.console.print(header)
 
+        # Show statistics when votes are revealed
+        if self.session["votes_revealed"]:
+            stats_lines = []
+            if self.session.get("average") is not None:
+                stats_lines.append(f"[bold]Average:[/bold] [green]{self.session['average']}[/green]")
+            if self.session.get("agreement_percentage") is not None:
+                stats_lines.append(f"[bold]Agreement:[/bold] [green]{self.session['agreement_percentage']}%[/green]")
+
+            if stats_lines:
+                stats_panel = Panel(
+                    "\n".join(stats_lines),
+                    title="Statistics",
+                    border_style="green"
+                )
+                self.console.print(stats_panel)
+
         # Participants table
         table = Table(title="Participants", box=box.ROUNDED)
         table.add_column("Name", style="cyan")
