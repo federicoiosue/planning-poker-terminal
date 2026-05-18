@@ -17,7 +17,7 @@ from rich import box
 
 
 class PlanningPokerClient:
-    def __init__(self):
+    def __init__(self, user_name: Optional[str] = None, session_id: Optional[str] = None):
         self.console = Console()
         self.websocket: Optional[websockets.WebSocketClientProtocol] = None
         self.session_id: Optional[str] = None
@@ -27,6 +27,8 @@ class PlanningPokerClient:
         self.running = True
         self.pending_update = False  # Flag to indicate if there's a pending update
         self.last_display_state = None  # Track last displayed state
+        self.user_name = user_name  # Pre-provided user name from CLI
+        self.cli_session_id = session_id  # Pre-provided session ID from CLI
 
         self.voting_options = ["0.5", "1", "2", "3", "5", "8", "?", "☕"]
 
@@ -224,6 +226,12 @@ class PlanningPokerClient:
 
     async def show_main_menu(self):
         """Show the main menu"""
+        # If session ID is provided via CLI, auto-join
+        if self.cli_session_id:
+            self.console.print(f"[cyan]Joining session {self.cli_session_id.upper()}...[/cyan]")
+            await self.join_session_flow()
+            return
+
         self.console.clear()
         panel = Panel(
             "[bold cyan]Planning Poker Terminal[/bold cyan]\n\n"
@@ -253,7 +261,12 @@ class PlanningPokerClient:
     async def create_session_flow(self):
         """Handle creating a new session"""
         session_name = input("Session name (press Enter for default): ").strip() or "Planning Poker Session"
-        user_name = input("Your name: ").strip() or "Moderator"
+
+        # Use pre-provided name if available, otherwise prompt
+        if self.user_name:
+            user_name = self.user_name
+        else:
+            user_name = input("Your name: ").strip() or "Moderator"
 
         await self.send_message({
             "type": "create_session",
@@ -269,8 +282,17 @@ class PlanningPokerClient:
 
     async def join_session_flow(self):
         """Handle joining an existing session"""
-        session_id = input("Enter session ID: ").strip().upper()
-        user_name = input("Your name: ").strip() or "User"
+        # Use pre-provided session ID if available, otherwise prompt
+        if self.cli_session_id:
+            session_id = self.cli_session_id.upper()
+        else:
+            session_id = input("Enter session ID: ").strip().upper()
+
+        # Use pre-provided name if available, otherwise prompt
+        if self.user_name:
+            user_name = self.user_name
+        else:
+            user_name = input("Your name: ").strip() or "User"
 
         await self.send_message({
             "type": "join_session",
@@ -373,9 +395,11 @@ def main():
     parser = argparse.ArgumentParser(description="Planning Poker Client")
     parser.add_argument("--host", default="localhost", help="Server host (default: localhost)")
     parser.add_argument("--port", type=int, default=8765, help="Server port (default: 8765)")
+    parser.add_argument("--name", help="Your name (optional, will prompt if not provided)")
+    parser.add_argument("--session-id", help="Session ID to join (optional, will show menu if not provided)")
     args = parser.parse_args()
 
-    client = PlanningPokerClient()
+    client = PlanningPokerClient(user_name=args.name, session_id=args.session_id)
     asyncio.run(client.run(host=args.host, port=args.port))
 
 

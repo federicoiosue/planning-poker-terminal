@@ -64,20 +64,38 @@ python client.py
 
 # Connect to remote server
 python client.py --host your-server.com --port 8765
+
+# Specify your name directly (skip prompt)
+python client.py --name "Alice"
+
+# Join a specific session directly (skip menu)
+python client.py --session-id "ABC123"
+
+# Combine options for quick join
+python client.py --host your-server.com --port 8765 --name "Bob" --session-id "ABC123"
 ```
+
+### CLI Parameters
+
+The client supports the following command-line parameters:
+
+- `--host` - Server host (default: localhost)
+- `--port` - Server port (default: 8765)
+- `--name` - Your name (skips name prompt)
+- `--session-id` - Session ID to join (skips main menu and auto-joins)
 
 ### Creating a Session
 
 1. Run the client and select option **1** to create a new session
 2. Enter a session name (or press Enter for the default)
-3. Enter your name (you'll be the moderator)
+3. Enter your name (you'll be the moderator), or skip this by using `--name` parameter
 4. Share the **Session ID** displayed with your team members
 
 ### Joining a Session
 
 1. Run the client and select option **2** to join an existing session
 2. Enter the **Session ID** provided by the moderator
-3. Enter your name
+3. Enter your name, or skip this by using `--name` parameter
 
 ### Voting
 
