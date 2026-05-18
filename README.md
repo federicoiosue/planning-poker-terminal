@@ -162,22 +162,28 @@ To host the server for remote access:
 
 ## Example Session
 
-```
+![Start session](assets/readme-1.png)
+![Session created](assets/readme-2.png)
+![Voting](assets/readme-3.png)
+![Reveal votes](assets/readme-4.png)
+
+
+```zsh
 Server terminal:
-[10:00:00] Planning Poker Server starting on 0.0.0.0:8765
-[10:00:00] Server running at ws://0.0.0.0:8765
-[10:01:00] New client connected
-[10:01:05] Session created: ABC123 by Alice
-[10:02:00] New client connected
-[10:02:05] Bob joined session ABC123
-[10:03:00] New client connected
-[10:03:05] Charlie joined session ABC123
-[10:04:00] Alice voted in session ABC123
-[10:04:10] Bob voted in session ABC123
-[10:04:15] Charlie voted in session ABC123
-[10:05:00] Votes revealed in session ABC123
-[10:06:00] Votes reset in session ABC123
+[12:19:29] New client connected
+[12:19:52] Session created: 3JGEHF by Thomas More
+[12:20:05] Session YWVWGL deleted (empty)
+[12:20:05] Dave left session YWVWGL
+[12:20:05] Client disconnected
+[12:20:09] New client connected
+[12:20:09] Dave joined session 3JGEHF
+[12:20:22] Dave voted in session 3JGEHF
+[12:20:23] Thomas More voted in session 3JGEHF
+[12:20:34] Votes revealed in session 3JGEHF
+[12:20:50] Votes reset in session 3JGEHF
 ```
+
+
 
 ## Requirements
 
