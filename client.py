@@ -14,6 +14,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from rich import box
+import pyperclip
 
 
 class PlanningPokerClient:
@@ -100,11 +101,20 @@ class PlanningPokerClient:
 
     def show_session_created(self, message: dict):
         """Display session created message"""
+        session_id = message['session_id']
+
+        # Copy session ID to clipboard
+        try:
+            pyperclip.copy(session_id)
+            clipboard_msg = "\n[green]✓ Session ID copied to clipboard![/green]"
+        except Exception as e:
+            clipboard_msg = "\n[yellow]⚠ Could not copy to clipboard[/yellow]"
+
         self.console.clear()
         panel = Panel(
             f"[green]Session created![/green]\n\n"
-            f"Session ID: [bold cyan]{message['session_id']}[/bold cyan]\n"
-            f"Share this ID with your team members.\n"
+            f"Session ID: [bold cyan]{session_id}[/bold cyan]\n"
+            f"Share this ID with your team members.{clipboard_msg}\n"
             f"[yellow]Press Enter to continue...[/yellow]",
             title="Success",
             border_style="green"

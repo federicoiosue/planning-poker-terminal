@@ -12,6 +12,7 @@ A terminal-based Planning Poker application for Agile/Scrum teams. This applicat
 - **Voting options** - 0.5, 1, 2, 3, 5, 8, ?, ☕
 - **Live status updates** - See who has voted and who hasn't
 - **Statistics** - When votes are revealed, shows average and agreement percentage
+- **Clipboard integration** - Session ID automatically copied to clipboard when created
 
 ## Installation
 
@@ -90,7 +91,8 @@ The client supports the following command-line parameters:
 1. Run the client and select option **1** to create a new session
 2. Enter a session name (or press Enter for the default)
 3. Enter your name (you'll be the moderator), or skip this by using `--name` parameter
-4. Share the **Session ID** displayed with your team members
+4. The **Session ID** will be automatically copied to your clipboard
+5. Share the Session ID with your team members (they can paste it to join)
 
 ### Joining a Session
 
